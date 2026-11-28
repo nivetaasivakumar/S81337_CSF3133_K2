@@ -1,0 +1,108 @@
+/* Body styling with Roboto font and non-repeating background image */
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fafafa;
+}
+
+/* Header section with cover background image and Merriweather font */
+header {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("books.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 50px 20px;
+}
+
+header h1 {
+  font-family: 'Merriweather', serif;
+  color: white;
+  margin: 0;
+}
+
+/* Horizontal Navigation Bar styling */
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333;
+}
+
+nav li {
+  float: left;
+}
+
+nav li a {
+  display: block;
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+/* Navigation hover and active link highlight */
+nav li a:hover:not(.active) {
+  background-color: #111;
+}
+
+nav li a.active {
+  background-color: #04AA6D;
+}
+
+/* Main container and paragraph readability */
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 25px auto;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* Products Table styling with single borders and alternating rows */
+#products {
+  border-collapse: collapse;
+  width: 100%;
+  background-color: white;
+}
+
+#products td,
+#products th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+#products tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+#products tr:hover {
+  background-color: #ddd;
+}
+
+/* Table header formatting */
+#products th {
+  background-color: #04AA6D;
+  color: white;
+  text-transform: uppercase;
+  text-align: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* Right-align the Price column */
+#products td.price,
+#products th.price {
+  text-align: right;
+}
+
+/* Footer styling */
+footer {
+  background-color: #f1f1f1;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  color: #333;
+}
