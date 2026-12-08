@@ -1,0 +1,465 @@
+:root {
+  --nav-width: 210px;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --bg-page: #f4f6fb;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* 3. Side Navigation */
+.sidenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--nav-width);
+  height: 100vh;
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+
+.sidenav-brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 6px 12px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.sidenav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.sidenav a:hover,
+.sidenav a.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Main Layout */
+.main-content {
+  margin-left: var(--nav-width);
+  padding-bottom: 56px;
+}
+
+.section-box {
+  max-width: 960px;
+  margin: 36px auto;
+  padding: 32px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.section-box h2 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+/* 1. Transparent Image Text */
+.hero-section {
+  min-height: 360px;
+  width: 100%;
+  background-image:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(37, 99, 235, 0.65)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='500'><rect width='100%25' height='100%25' fill='%231e293b'/><circle cx='220' cy='140' r='120' fill='%233b82f6' opacity='0.35'/><circle cx='980' cy='340' r='160' fill='%2306b6d4' opacity='0.3'/></svg>");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.hero-overlay {
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius);
+  padding: 32px 40px;
+  max-width: 720px;
+  color: #ffffff;
+}
+
+.hero-overlay h1 {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.hero-overlay p {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+}
+
+/* 2. Form on Image */
+.form-banner {
+  max-width: 960px;
+  margin: 36px auto;
+  min-height: 440px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.65)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='500'><rect width='100%25' height='100%25' fill='%230f172a'/><rect x='80' y='60' width='240' height='240' rx='30' fill='%232563eb' opacity='0.35'/><circle cx='780' cy='220' r='170' fill='%2310b981' opacity='0.25'/></svg>");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  box-shadow: var(--shadow);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.form-card h2 {
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.form-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.input-group {
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.btn-primary,
+.btn-secondary {
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 11px 16px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  padding: 8px 14px;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.88rem;
+}
+
+.btn-secondary:hover {
+  background-color: #cbd5e1;
+}
+
+.form-message {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #047857;
+  min-height: 20px;
+}
+
+/* 4. Automatic Slideshow */
+.slideshow-container {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.slide {
+  display: none;
+  animation: fadeSlide 0.6s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 0;
+  background-color: #f8fafc;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.dot.active-dot {
+  background-color: var(--primary);
+  transform: scale(1.2);
+}
+
+/* 5. Profile Card */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 20px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background-color: #f8fafc;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid var(--primary);
+}
+
+.profile-info h3 {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.profile-role {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.profile-bio {
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-links a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background-color: #dbeafe;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.social-links a:hover {
+  background-color: #bfdbfe;
+}
+
+/* 6. Progress Bar */
+.progress-controls {
+  margin-bottom: 18px;
+}
+
+.progress-item {
+  margin-bottom: 16px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), #06b6d4);
+  border-radius: 999px;
+  transition: width 1s ease-out;
+}
+
+/* 7. Collapsible Section */
+.collapsible-item {
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.collapsible-trigger {
+  width: 100%;
+  background-color: #f8fafc;
+  border: none;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.collapsible-trigger:hover {
+  background-color: #f1f5f9;
+}
+
+.collapsible-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  background-color: #ffffff;
+  padding: 0 18px;
+}
+
+.collapsible-panel.open {
+  max-height: 220px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-light);
+}
+
+.collapsible-panel p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .sidenav {
+    position: static;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 16px;
+  }
+
+  .sidenav-brand {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding: 4px 10px 4px 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 0 14px 40px;
+  }
+
+  .section-box,
+  .form-banner {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+}
