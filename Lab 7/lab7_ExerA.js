@@ -1,51 +1,58 @@
-// Automatic slideshow
+// Automatic Slideshow
 let slideIndex = 0;
 
 function showSlides() {
-  let slides = document.getElementsByClassName("slide");
+  const slides = document.getElementsByClassName("slide");
+  if (slides.length === 0) {
+    return;
+  }
+
   for (let i = 0; i < slides.length; i++) {
     slides[i].style.display = "none";
   }
+
   slideIndex++;
   if (slideIndex > slides.length) {
     slideIndex = 1;
   }
-  if (slides.length > 0) {
-    slides[slideIndex - 1].style.display = "block";
-  }
+
+  slides[slideIndex - 1].style.display = "block";
   setTimeout(showSlides, 3000);
 }
 
 showSlides();
 
-// Volunteer progress bar
+// Volunteer Registration Progress Bar
 let progress = 0;
 const joinBtn = document.getElementById("join");
 const resetBtn = document.getElementById("reset");
 const bar = document.getElementById("bar");
 const message = document.getElementById("message");
 
-joinBtn.addEventListener("click", function () {
-  if (progress < 100) {
-    progress += 10;
-    bar.style.width = progress + "%";
-    bar.textContent = progress + "%";
-  }
-  if (progress === 100) {
-    message.textContent = "Registration full!";
-    joinBtn.disabled = true;
-  }
-});
+if (joinBtn && resetBtn && bar && message) {
+  joinBtn.addEventListener("click", function () {
+    if (progress < 100) {
+      progress += 10;
+      bar.style.width = progress + "%";
+      bar.textContent = progress + "%";
+    }
 
-resetBtn.addEventListener("click", function () {
-  progress = 0;
-  bar.style.width = "0%";
-  bar.textContent = "0%";
-  message.textContent = "";
-  joinBtn.disabled = false;
-});
+    if (progress === 100) {
+      message.textContent = "Registration full!";
+      joinBtn.disabled = true;
+    }
+  });
 
-// Collapsible FAQ items
+  resetBtn.addEventListener("click", function () {
+    progress = 0;
+    bar.style.width = "0%";
+    bar.textContent = "0%";
+    message.textContent = "";
+    joinBtn.disabled = false;
+  });
+}
+
+// Independent Collapsible FAQ Items
 const collapsibles = document.querySelectorAll(".collapsible");
 
 for (let i = 0; i < collapsibles.length; i++) {
