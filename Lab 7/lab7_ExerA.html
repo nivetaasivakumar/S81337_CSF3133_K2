@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EcoKampus Volunteer Day</title>
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="lab7_ExerA.css">
+</head>
+<body>
+
+  <!--
+    Error 1 (Line 8): .banner had position: static instead of position: relative, preventing .banner-text from positioning over the image.
+    Error 2 (Lines 12-16): .banner-text had broken/split properties, missing "left: 50%;" and "color: white;" properly placed, and solid rgb(0, 0, 0) instead of transparent rgba(0, 0, 0, 0.5).
+    Error 3 (Line 17): .progress-bar had "width: 0;" without a unit instead of "width: 0%;".
+    Error 4 (Line 39): getElementsByClassName("slides") used the wrong class name instead of getElementsByClassName("slide").
+    Error 5 (Line 40): Empty for-loop block {} closed early before slides[i].style.display = "none";.
+    Error 6 (Line 43): slides[slideIndex] went out of bounds when slideIndex reached slides.length; should be slides[slideIndex - 1].
+    Error 7 (Line 44): setTimeout(showSlides(), 3000) invoked showSlides() immediately instead of passing the function reference showSlides.
+    Error 8 (Line 47): Missing semicolon after "let progress = 0".
+    Error 9 (Line 48): getElementById("Join") had capital "J"; the button id is "join".
+    Error 10 (Line 49): Missing closing parenthesis in "if (progress <= 100 {" and used "<= 100" instead of "< 100" (allowing 110%).
+    Error 11 (Lines 51-52): "bar.style.width progress;" was missing "=" and + "%".
+    Error 12 (Lines 53-66): FAQ script had invalid selector querySelector("collapsible"), only selected one .content panel, used undefined "btn", and used assignment "=" instead of comparison "===" in "if (panel.style.display = 'block')".
+  -->
+
+  <!-- Header & Main Navigation -->
+  <header>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="banner.html">Banner</a></li>
+        <li><a href="slideshow.html">Slideshow</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- Banner Section -->
+    <div class="banner" id="banner">
+      <img src="banner.jpg" alt="Students cleaning the beach">
+      <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+    </div>
+
+    <!-- Automatic Slideshow Section -->
+    <div id="slideshow">
+      <h2>Event Gallery</h2>
+      <div class="slide"><img src="photo1.jpg" alt="Beach clean-up"></div>
+      <div class="slide"><img src="photo2.jpg" alt="Tree planting"></div>
+      <div class="slide"><img src="photo3.jpg" alt="Recycling booth"></div>
+    </div>
+
+    <!-- Volunteer Registration Progress Section -->
+    <div id="progress">
+      <h2>Volunteer Registration Progress</h2>
+      <div class="progress-container">
+        <div class="progress-bar" id="bar">0%</div>
+      </div>
+      <p id="message"></p>
+      <button id="join" type="button">Join as Volunteer</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+
+    <!-- Collapsible FAQ Section -->
+    <div id="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <button class="collapsible" type="button">Who can join?</button>
+      <div class="content"><p>All UMT students are welcome.</p></div>
+
+      <button class="collapsible" type="button">What should I bring?</button>
+      <div class="content"><p>Bring a water bottle and wear comfortable clothes.</p></div>
+
+      <button class="collapsible" type="button">Is there an e-certificate?</button>
+      <div class="content"><p>Yes, e-certificates will be given to participants.</p></div>
+
+      <button class="collapsible" type="button">Where does the event start?</button>
+      <div class="content"><p>We gather at the main campus entrance at 7:30 AM.</p></div>
+
+      <button class="collapsible" type="button">Can clubs register as a group?</button>
+      <div class="content"><p>Yes, student clubs can join together or sign up individually.</p></div>
+    </div>
+
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="lab7_ExerA.js"></script>
+</body>
+</html>
