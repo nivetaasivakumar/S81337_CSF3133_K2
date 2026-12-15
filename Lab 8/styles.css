@@ -1,0 +1,82 @@
+:root {
+  --ft-primary: #0f2942;
+  --ft-accent: #0d9488;
+  --ft-light-bg: #f8fafc;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+}
+
+.navbar {
+  background-color: var(--ft-primary);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--ft-accent);
+  color: #ffffff;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, var(--ft-primary) 0%, #164e63 100%);
+  color: #ffffff;
+  padding: 5.5rem 0;
+}
+
+.btn-accent {
+  background-color: var(--ft-accent);
+  border-color: var(--ft-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.section-padding {
+  padding: 4.5rem 0;
+}
+
+.bg-soft {
+  background-color: var(--ft-light-bg);
+}
+
+.service-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 41, 66, 0.08);
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: rgba(13, 148, 136, 0.12);
+  color: var(--ft-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+footer {
+  background-color: var(--ft-primary);
+  color: #cbd5e1;
+}
