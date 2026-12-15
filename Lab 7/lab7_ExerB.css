@@ -1,0 +1,272 @@
+/* Smooth scrolling and base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f7f9fb;
+  color: #1e293b;
+}
+
+/* Fixed vertical left navigation bar */
+.sidenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 100%;
+  background-color: #0f172a;
+  padding-top: 28px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.sidenav a {
+  display: block;
+  padding: 14px 20px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
+}
+
+.sidenav a:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding-left: 26px;
+}
+
+/* Offset content so fixed side nav never overlaps it */
+.content-wrap {
+  margin-left: 180px;
+}
+
+/* Full-width hero banner with semi-transparent overlay */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
+  padding: 20px 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 80%;
+}
+
+.hero-overlay h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.hero-overlay p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.section {
+  padding: 36px 28px;
+}
+
+/* Profile card */
+.profile-card {
+  max-width: 380px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2563eb;
+}
+
+.role {
+  color: #2563eb;
+  font-weight: bold;
+  margin: 6px 0 12px;
+}
+
+.bio {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.social-links {
+  margin: 16px 0;
+}
+
+.social-links a {
+  margin: 0 8px;
+  color: #0f172a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.contact-btn {
+  padding: 10px 18px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.contact-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.contact-info {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+/* Form placed over background image */
+.join-section {
+  background-image: url("form-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 44px 24px;
+}
+
+.form-card {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 0.94);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.form-card h2 {
+  margin-top: 0;
+}
+
+/* Progress bar */
+.progress-wrapper {
+  margin-bottom: 18px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 24px;
+  background-color: #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  line-height: 24px;
+  text-align: center;
+  transition: width 0.25s ease;
+}
+
+.form-status {
+  margin: 6px 0 0;
+  font-weight: bold;
+  color: #15803d;
+  min-height: 20px;
+}
+
+/* Form fields */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #1e293b;
+}
+
+.submit-feedback {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #16a34a;
+}
+
+/* Responsive adjustments for screens narrower than 768px */
+@media (max-width: 767px) {
+  .sidenav {
+    width: 110px;
+    padding-top: 16px;
+  }
+
+  .sidenav a {
+    padding: 12px 10px;
+    font-size: 0.9rem;
+  }
+
+  .content-wrap {
+    margin-left: 110px;
+  }
+
+  .section {
+    padding: 24px 14px;
+  }
+
+  .form-card {
+    padding: 16px;
+  }
+}
